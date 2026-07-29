@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speed Racing</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#111;
+    color:white;
+}
+
+header{
+    background:linear-gradient(90deg,#d60000,#ff6a00);
+    padding:20px;
+    text-align:center;
+}
+
+header h1{
+    font-size:45px;
+}
+
+nav{
+    background:#222;
+    text-align:center;
+    padding:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:20px;
+    font-size:18px;
+}
+
+.hero{
+    height:500px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:linear-gradient(#444,#111);
+}
+
+.car{
+    font-size:120px;
+    animation:andar 4s linear infinite;
+}
+
+@keyframes andar{
+    0%{transform:translateX(-400px);}
+    100%{transform:translateX(400px);}
+}
+
+.hero h2{
+    margin-top:20px;
+    font-size:35px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:red;
+    color:white;
+    cursor:pointer;
+    font-size:18px;
+}
+
+section{
+    padding:50px;
+    text-align:center;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.card{
+    background:#222;
+    width:250px;
+    border-radius:10px;
+    padding:20px;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    background:#333;
+}
+
+.card h3{
+    color:orange;
+}
+
+footer{
+    background:#000;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏎️ Speed Racing</h1>
+<p>O mundo dos carros de corrida</p>
+</header>
+
+<nav>
+<a href="#">Início</a>
+<a href="#">Carros</a>
+<a href="#">Pilotos</a>
+<a href="#">Contato</a>
+</nav>
+
+<div class="hero">
+<div class="car" id="carro">🏎️</div>
+<h2>Velocidade é nossa paixão!</h2>
+
+<button onclick="trocarCor()">
+Trocar Cor do Carro
+</button>
+</div>
+
+<section>
+
+<h2>Modelos Famosos</h2>
+
+<br><br>
+
+<div class="cards">
+
+<div class="card">
+<h3>Ferrari F1</h3>
+<p>Motor potente e alta velocidade.</p>
+</div>
+
+<div class="card">
+<h3>Red Bull RB</h3>
+<p>Excelente aerodinâmica.</p>
+</div>
+
+<div class="card">
+<h3>McLaren</h3>
+<p>Design moderno e desempenho incrível.</p>
+</div>
+
+<div class="card">
+<h3>Mercedes AMG</h3>
+<p>Tecnologia de ponta nas pistas.</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Speed Racing - Desenvolvido em HTML, CSS e JavaScript</p>
+</footer>
+
+<script>
+
+let carros=[
+"🏎️",
+"🚗",
+"🚘",
+"🚙"
+];
+
+let indice=0;
+
+function trocarCor(){
+
+indice++;
+
+if(indice>=carros.length){
+indice=0;
+}
+
+document.getElementById("carro").innerHTML=carros[indice];
+
+}
+
+</script>
+
+</body>
+</html>
